@@ -36,7 +36,7 @@ const principles = [
 
 export function About() {
   return (
-    <section id="about" className="scroll-mt-24 px-gutter py-section">
+    <section id="about" className="scroll-mt-14 px-gutter py-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <SectionHead index="02" eyebrow="About" title="I build complete products, not just interfaces." />
 

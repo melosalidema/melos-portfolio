@@ -5,7 +5,7 @@ import { certificates, education, languages } from "@/content/resume";
 
 export function Education() {
   return (
-    <section id="education" className="scroll-mt-24 px-gutter py-section">
+    <section id="education" className="scroll-mt-14 px-gutter py-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <SectionHead index="05" eyebrow="Education" title="Studied here." />
 

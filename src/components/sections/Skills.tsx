@@ -5,7 +5,7 @@ import { skillGroups } from "@/content/resume";
 
 export function Skills() {
   return (
-    <section id="skills" className="scroll-mt-24 px-gutter py-section">
+    <section id="skills" className="scroll-mt-14 px-gutter py-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <SectionHead
           index="04"

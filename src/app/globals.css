@@ -1,16 +1,24 @@
 @import "tailwindcss";
 
 @theme {
-  /* COLOR — one accent, warm paper, tinted ink */
-  --color-paper: #f5f3ee;
-  --color-surface: #fbf9f4;
-  --color-ink: #191713;
-  --color-ink-2: #57534a;
-  --color-ink-3: #6e6859;
-  --color-line: #dad5ca;
-  --color-accent: #0f5e63;
-  --color-accent-deep: #0b474b;
-  --color-paper-on-accent: #f5f3ee;
+  /* COLOR — Digital Ink dark theme: near-black ground, porcelain signal.
+     The site-wide semantic tokens now match the hero plate. */
+  --color-paper: #08090d;
+  --color-surface: #10121a;
+  --color-ink: #f5f5f5;
+  --color-ink-2: #c4c9d5;
+  --color-ink-3: #98a7ca;
+  --color-line: rgba(196, 201, 213, 0.16);
+  --color-accent: #f5f5f5;
+  --color-accent-deep: #d9deea;
+  --color-paper-on-accent: #08090d;
+
+  /* DIGITAL INK — hero plate and revealed artwork only */
+  --color-night: #08090d;
+  --color-night-2: #10121a;
+  --color-porcelain: #f5f5f5;
+  --color-silver: #c4c9d5;
+  --color-mist: #8296c7;
 
   /* TYPE — three families, one job each */
   --font-display: var(--font-fraunces), Georgia, "Times New Roman", serif;
@@ -38,6 +46,7 @@
 
 html {
   scrollbar-gutter: stable;
+  color-scheme: dark;
 }
 
 body {
@@ -68,15 +77,15 @@ body {
   font-optical-sizing: auto;
 }
 
-/* Site-wide grain — one texture, barely there */
+/* Site-wide grain — one texture, barely there on the dark ground */
 .grain::after {
   content: "";
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 30;
-  opacity: 0.04;
-  mix-blend-mode: multiply;
+  opacity: 0.035;
+  mix-blend-mode: screen;
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
@@ -100,4 +109,333 @@ body {
 /* Hairline rule used between stacked blocks */
 .rule {
   border-top: 1px solid var(--color-line);
+}
+
+/* ── Digital Ink hero ──────────────────────────────────────────────────────
+   The hero is the source of the site-wide dark theme. Only its grid rules are
+   a touch brighter here; the InkBackdrop canvas is decorative and non-interactive. */
+.ink-hero {
+  --color-line: rgba(196, 201, 213, 0.2);
+  color: var(--color-ink);
+  background: var(--color-night);
+}
+
+/* Ambient atmosphere — sits behind the ink canvas and grid. Colours are limited
+   to deep blue #142D70, soft blue #3659BD, violet #5942A5 and soft purple #7662C5.
+   Only transform and opacity animate; gradients supply their own softness.
+   Faint by design: the blue layer peaks at 35% opacity at its core
+   (the gradient carries the falloff to zero) and the violet and haze layers
+   peak near 10% and 7%, so blue stays dominant and the left third stays black. */
+.hero-ambient {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  -webkit-mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 30%,
+    rgba(0, 0, 0, 0.58) 50%,
+    #000 69%,
+    #000 100%
+  );
+  mask-image: linear-gradient(
+    to right,
+    transparent 0%,
+    rgba(0, 0, 0, 0.12) 30%,
+    rgba(0, 0, 0, 0.58) 50%,
+    #000 69%,
+    #000 100%
+  );
+}
+
+.ambient-light {
+  position: absolute;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: transform, opacity;
+  animation-timing-function: cubic-bezier(0.45, 0.05, 0.55, 0.95);
+  animation-iteration-count: infinite;
+}
+
+.ambient-light--blue {
+  left: 72%;
+  top: 48%;
+  width: clamp(620px, 68vw, 1040px);
+  aspect-ratio: 1.08;
+  opacity: 0.35;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    #3659bd 0%,
+    rgba(54, 89, 189, 0.62) 22%,
+    rgba(20, 45, 112, 0.5) 48%,
+    rgba(20, 45, 112, 0.24) 72%,
+    rgba(20, 45, 112, 0.08) 88%,
+    rgba(20, 45, 112, 0) 100%
+  );
+  transform: translate3d(calc(-50% - 1.8%), calc(-50% + 1.2%), 0) scale(0.98);
+  animation-name: ambient-blue-drift;
+  animation-duration: 28s;
+  animation-delay: -6s;
+}
+
+.ambient-light--violet {
+  left: 80%;
+  top: 65%;
+  width: clamp(420px, 44vw, 700px);
+  aspect-ratio: 1.3;
+  opacity: 0.1;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    rgba(118, 98, 197, 0.96) 0%,
+    rgba(118, 98, 197, 0.78) 28%,
+    rgba(89, 66, 165, 0.51) 56%,
+    rgba(89, 66, 165, 0.19) 78%,
+    rgba(89, 66, 165, 0) 100%
+  );
+  transform: translate3d(calc(-50% + 2%), calc(-50% - 1%), 0) scale(1.02);
+  animation-name: ambient-violet-drift;
+  animation-duration: 32s;
+  animation-delay: -13s;
+}
+
+.ambient-light--haze {
+  left: 60%;
+  top: 45%;
+  width: clamp(560px, 58vw, 920px);
+  aspect-ratio: 1.15;
+  opacity: 0.07;
+  background: radial-gradient(
+    ellipse closest-side at center,
+    rgba(54, 89, 189, 0.96) 0%,
+    rgba(20, 45, 112, 0.72) 38%,
+    rgba(20, 45, 112, 0.25) 68%,
+    rgba(20, 45, 112, 0) 100%
+  );
+  transform: translate3d(calc(-50% - 1%), calc(-50% + 1.5%), 0) scale(1);
+  animation-name: ambient-haze-drift;
+  animation-duration: 35s;
+  animation-delay: -18s;
+}
+
+.hero-ambient[data-paused="true"] .ambient-light {
+  animation-play-state: paused;
+}
+
+@keyframes ambient-blue-drift {
+  0%,
+  100% {
+    transform: translate3d(calc(-50% - 2.6%), calc(-50% + 1.8%), 0) scale(0.96);
+    opacity: 0.33;
+  }
+  50% {
+    transform: translate3d(calc(-50% + 3.4%), calc(-50% - 2%), 0) scale(1.055);
+    opacity: 0.37;
+  }
+}
+
+@keyframes ambient-violet-drift {
+  0%,
+  100% {
+    transform: translate3d(calc(-50% + 2.2%), calc(-50% - 1.4%), 0) scale(1.03);
+    opacity: 0.09;
+  }
+  50% {
+    transform: translate3d(calc(-50% - 2.8%), calc(-50% + 1.8%), 0) scale(0.95);
+    opacity: 0.105;
+  }
+}
+
+@keyframes ambient-haze-drift {
+  0%,
+  100% {
+    transform: translate3d(calc(-50% - 1.5%), calc(-50% + 1.4%), 0) scale(1);
+    opacity: 0.064;
+  }
+  50% {
+    transform: translate3d(calc(-50% + 2.6%), calc(-50% - 1.6%), 0) scale(1.075);
+    opacity: 0.079;
+  }
+}
+
+.ink-canvas {
+  opacity: 0;
+  transition: opacity 420ms ease-out;
+}
+
+.ink-canvas[data-ready="true"] {
+  opacity: 1;
+}
+
+.ink-fallback {
+  animation: ink-fallback-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.ink-fallback[hidden] {
+  display: none;
+}
+
+.ink-fallback svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.ink-fallback-noscript {
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.ink-fallback-noscript svg {
+  width: min(72vw, 72svh);
+  height: min(72vw, 72svh);
+  margin-left: 30%;
+}
+
+/* Short viewports: tighten only the vertical rhythm so every hero action and
+   metadata line still fits inside the first screen. The type, copy, and
+   horizontal composition stay unchanged. */
+@media (min-width: 1024px) and (max-height: 780px) {
+  .ink-hero {
+    padding-top: 6rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .ink-hero-content {
+    gap: 2.25rem;
+  }
+}
+
+@media (max-width: 639px) and (max-height: 740px) {
+  .ink-hero {
+    padding-top: 5.5rem;
+    padding-bottom: 1.75rem;
+  }
+
+  .ink-hero-content {
+    gap: 1rem;
+  }
+
+  .ink-hero-copy {
+    margin-top: 1.25rem;
+  }
+
+  .ink-hero-actions {
+    margin-top: 1.25rem;
+    row-gap: 0.75rem;
+    column-gap: 1.125rem;
+  }
+}
+
+/* The hero fades quietly into the same near-black ground as the page below. */
+.ink-hero-falloff {
+  height: 1.25rem;
+  background: linear-gradient(to bottom, rgba(8, 9, 13, 0) 0%, var(--color-night) 86%, var(--color-night) 100%);
+}
+
+@keyframes ink-fallback-in {
+  from {
+    opacity: 0;
+    transform: scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 639px) {
+  /* Let the ink enter from the upper-right edge, held back under the fixed
+     header at the top so navigation and the top metadata stay quiet. */
+  .ink-canvas:not([hidden]),
+  .ink-fallback:not([hidden]) {
+    -webkit-mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      rgba(0, 0, 0, 0.08) 74px,
+      rgba(0, 0, 0, 0.30) 104px,
+      rgba(0, 0, 0, 0.9) 142px,
+      #000 168px
+    );
+    mask-image: linear-gradient(
+      to bottom,
+      transparent 0px,
+      rgba(0, 0, 0, 0.08) 74px,
+      rgba(0, 0, 0, 0.30) 104px,
+      rgba(0, 0, 0, 0.9) 142px,
+      #000 168px
+    );
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ambient-light {
+    animation: none !important;
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  .ambient-light--blue {
+    left: 77%;
+    top: 39%;
+    width: clamp(560px, 84vw, 820px);
+  }
+
+  .ambient-light--violet {
+    left: 88%;
+    top: 56%;
+    width: clamp(380px, 58vw, 600px);
+  }
+
+  .ambient-light--haze {
+    left: 68%;
+    top: 38%;
+    width: clamp(520px, 76vw, 760px);
+  }
+}
+
+@media (max-width: 639px) {
+  .hero-ambient {
+    -webkit-mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.1) 34%,
+      rgba(0, 0, 0, 0.48) 56%,
+      #000 73%,
+      #000 100%
+    );
+    mask-image: linear-gradient(
+      to right,
+      transparent 0%,
+      rgba(0, 0, 0, 0.1) 34%,
+      rgba(0, 0, 0, 0.48) 56%,
+      #000 73%,
+      #000 100%
+    );
+  }
+
+  .ambient-light--blue {
+    left: 84%;
+    top: 24%;
+    width: min(130vw, 560px);
+    aspect-ratio: 1;
+  }
+
+  .ambient-light--violet {
+    left: 95%;
+    top: 42%;
+    width: min(96vw, 400px);
+    aspect-ratio: 1.12;
+  }
+
+  .ambient-light--haze {
+    left: 70%;
+    top: 31%;
+    width: min(106vw, 460px);
+    aspect-ratio: 1.1;
+  }
 }

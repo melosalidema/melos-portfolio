@@ -8,7 +8,7 @@ import { site } from "@/content/site";
 
 export function Contact() {
   return (
-    <section id="contact" className="scroll-mt-24 px-gutter pb-28 pt-section">
+    <section id="contact" className="scroll-mt-14 px-gutter pb-28 pt-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <div className="rule pt-6">
           <MetaLabel>06 — Contact</MetaLabel>

@@ -6,7 +6,7 @@ import { projects } from "@/content/projects";
 
 export function Work() {
   return (
-    <section id="work" className="scroll-mt-24 px-gutter py-section">
+    <section id="work" className="scroll-mt-14 px-gutter py-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <SectionHead
           index="01"

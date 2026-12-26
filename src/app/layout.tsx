@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import { Fraunces, Geist_Mono, Instrument_Sans } from "next/font/google";
 import { Nav } from "@/components/layout/Nav";
 import { Footer } from "@/components/layout/Footer";
@@ -39,13 +39,18 @@ export const metadata: Metadata = {
   icons: { icon: "/favicon.svg" },
 };
 
+export const viewport: Viewport = {
+  themeColor: "#08090d",
+  colorScheme: "dark",
+};
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${fraunces.variable} ${instrument.variable} ${geistMono.variable}`}>
       <body className="grain">
         {/* Entrance states are inline `opacity:0`; without JS they must not hide content. */}
         <noscript>
-          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1 !important}[style*="transform:translate"]{transform:none !important}`}</style>
+          <style>{`[style*="opacity:0"],[style*="opacity: 0"]{opacity:1 !important}[style*="transform:translate"]{transform:none !important}[data-route-curtain]{transform:translateY(101%) !important}[data-ink-motion-toggle]{display:none !important}`}</style>
         </noscript>
         <SmoothScroll>
           <a

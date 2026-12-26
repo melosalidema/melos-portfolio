@@ -35,6 +35,8 @@ export function Nav() {
 
   return (
     <>
+      {/* Transparent at the top of the dark page; settles into the 56px dark
+          header with a hairline once the reader leaves the opening plate. */}
       <header
         className={`fixed inset-x-0 top-0 z-40 border-b transition-[height,background-color,border-color] duration-300 ${
           scrolled ? "h-14 border-line bg-paper" : "h-20 border-transparent bg-transparent"
@@ -44,7 +46,7 @@ export function Nav() {
           <TransitionLink
             href="/"
             onClick={closeMenu}
-            className="inline-flex min-h-11 items-center font-display text-xl font-medium tracking-[-0.01em] text-ink"
+            className="inline-flex min-h-11 items-center font-display text-xl font-medium tracking-[-0.01em] text-ink transition-colors"
           >
             Melos Alidema
           </TransitionLink>
@@ -74,7 +76,7 @@ export function Nav() {
               })}
             </nav>
 
-            <span className="hidden items-center gap-2 font-mono text-meta uppercase tracking-[0.14em] text-ink-2 xl:inline-flex">
+            <span className="hidden items-center gap-2 font-mono text-meta uppercase tracking-[0.14em] text-ink-2 transition-colors xl:inline-flex">
               <span aria-hidden="true" className="size-1.5 rounded-full bg-accent" />
               Available for work
             </span>
@@ -86,16 +88,16 @@ export function Nav() {
               aria-expanded={open}
               aria-controls="mobile-nav"
               aria-label={open ? "Close menu" : "Open menu"}
-              className="relative flex h-11 w-11 items-center justify-center lg:hidden"
+              className="relative flex h-11 w-11 items-center justify-center transition-colors lg:hidden"
             >
               <span aria-hidden="true" className="relative block h-4 w-5">
                 <span
-                  className={`absolute inset-x-0 top-1/2 h-px bg-ink transition-transform duration-300 ${
+                  className={`absolute inset-x-0 top-1/2 h-px bg-ink transition-[transform,background-color] duration-300 ${
                     open ? "rotate-45" : "-translate-y-[3px]"
                   }`}
                 />
                 <span
-                  className={`absolute inset-x-0 top-1/2 h-px bg-ink transition-transform duration-300 ${
+                  className={`absolute inset-x-0 top-1/2 h-px bg-ink transition-[transform,background-color] duration-300 ${
                     open ? "-rotate-45" : "translate-y-[3px]"
                   }`}
                 />

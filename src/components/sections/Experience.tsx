@@ -5,7 +5,7 @@ import { experience } from "@/content/resume";
 
 export function Experience() {
   return (
-    <section id="experience" className="scroll-mt-24 px-gutter py-section">
+    <section id="experience" className="scroll-mt-14 px-gutter py-section">
       <div className="mx-auto w-full max-w-[1500px]">
         <SectionHead index="03" eyebrow="Experience" title="Where I've worked." />
 

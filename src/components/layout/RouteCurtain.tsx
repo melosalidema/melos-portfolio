@@ -47,7 +47,7 @@ export function RouteCurtain() {
       const target = hash ? (document.querySelector(hash) as HTMLElement | null) : null;
       if (target) {
         if (lenis) {
-          lenis.scrollTo(target, { offset: -64, immediate: true });
+          lenis.scrollTo(target, { immediate: true });
         } else {
           target.scrollIntoView();
         }
@@ -62,9 +62,10 @@ export function RouteCurtain() {
   return (
     <motion.div
       aria-hidden="true"
+      data-route-curtain=""
       initial={{ y: "101%" }}
       animate={controls}
-      className="pointer-events-none fixed inset-0 z-[70] bg-ink"
+      className="pointer-events-none fixed inset-0 z-[70] bg-night"
     />
   );
 }
