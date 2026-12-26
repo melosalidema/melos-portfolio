@@ -18,11 +18,13 @@ Unsupported claims must not ship; flagged items need the owner's confirmation.
 | Interior captures show the live products | Case studies (5 plates) | Direct 1440×900 captures of the live sites, taken 2026-10-09; each caption describes only what is visible in its capture | high | as written |
 | IT Administrator at KQZ (Sep 2025 – Jun 2026) | Experience section | User CV (`Melos_Alidema_CV_Updated.docx`) | high | as written |
 | University of Prishtina CS student since Sep 2023 | About, Education | User CV | high | as written |
-| Certificates (Probit, Cisco CPA, MicroBit 3rd place) | Education | User CV | high | as written |
+| Certificates (Cisco CPA, MicroBit 3rd place) | Education | User CV; in-progress Probit entry removed at owner's request (2026-12-26) | high | as written |
+| English level C1 | About; Education | Owner update (2026-12-26) | high | as written |
 | Tech stacks per project | Plates + case studies | Project repositories on the user's machine (READMEs, package.json) | high | as written |
 | "Available for work" | Nav, hero, About, contact | **Assumption — confirm before launch** | medium | keep or remove |
 
 Notes:
 - No metrics, client counts, testimonials or awards appear anywhere except the MicroBit certificate from the CV and Fixpoint's evaluation results, which are the project's own reproducible build output.
 - Project screenshots in `public/work/` are direct captures of the live sites (homepage + interiors, taken 2026-10-08 / 2026-10-09; Casa Sole was captured from its local build because the Netlify site is protected).
+- Removed 2026-12-26 at owner's request: the in-progress Probit Academy certificate entry. English level updated to C1.
 - Removed 2026-10-09: "I answer within a day" response-time promise (unverifiable), "Five of them are live" line (stale), tech marquee, custom cursor, particle field.

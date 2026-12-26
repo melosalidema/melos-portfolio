@@ -7,7 +7,7 @@ const facts: { label: string; value: ReactNode }[] = [
   { label: "Based in", value: "Pozheran, Kosovo" },
   { label: "Focus", value: "Full-stack web products" },
   { label: "Core stack", value: "TypeScript · React · Next.js · PostgreSQL" },
-  { label: "Languages", value: "Albanian (native) · English (B1/B2)" },
+  { label: "Languages", value: "Albanian (native) · English (C1)" },
   {
     label: "Status",
     value: (

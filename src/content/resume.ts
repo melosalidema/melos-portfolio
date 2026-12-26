@@ -41,12 +41,11 @@ export const skillGroups = [
 ] as const;
 
 export const certificates = [
-  { name: "Probit Academy — Full-Stack Development", year: "In progress" },
   { name: "CPA: Programming Essentials in C++ — Cisco", year: "2019" },
   { name: "3rd Place in Kosovo — MicroBit Competition", year: "2018" },
 ] as const;
 
 export const languages = [
   { name: "Albanian", level: "Native" },
-  { name: "English", level: "B1 / B2 — Intermediate" },
+  { name: "English", level: "C1 — Advanced" },
 ] as const;
