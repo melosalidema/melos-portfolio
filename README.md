@@ -52,8 +52,9 @@ The opening plate is a self-contained WebGL scene, with no extra dependency: one
 - **Casa Sole:** `https://casasole.netlify.app/` currently returns 401 (Netlify visitor
   protection). Disable the protection so the live link works for visitors.
 - Regenerate `/public/og.png` (1200×630) if the hero composition changes.
-- `public/melos-alidema-cv.pdf` is the downloadable CV served by the hero CTA. When the CV
-  changes, regenerate it and copy it over this file.
+- `public/MelosAlidema_CV_C1.pdf` is the downloadable CV served by the hero CTA: the owner's
+  C1 export, with the in-progress Probit entry removed before publishing. When the CV changes,
+  replace this file and update the `href`/`download` pair in `InteractiveInkHero.tsx`.
 
 ## Deploying (Netlify)
 

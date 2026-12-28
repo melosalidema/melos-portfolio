@@ -27,4 +27,5 @@ Notes:
 - No metrics, client counts, testimonials or awards appear anywhere except the MicroBit certificate from the CV and Fixpoint's evaluation results, which are the project's own reproducible build output.
 - Project screenshots in `public/work/` are direct captures of the live sites (homepage + interiors, taken 2026-10-08 / 2026-10-09; Casa Sole was captured from its local build because the Netlify site is protected).
 - Removed 2026-12-26 at owner's request: the in-progress Probit Academy certificate entry. English level updated to C1.
+- Downloadable CV replaced 2026-12-28 with the owner-supplied C1 export (`public/MelosAlidema_CV_C1.pdf`); its remaining in-progress Probit row was removed from the published PDF to match the site.
 - Removed 2026-10-09: "I answer within a day" response-time promise (unverifiable), "Five of them are live" line (stale), tech marquee, custom cursor, particle field.

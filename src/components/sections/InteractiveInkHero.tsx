@@ -118,8 +118,8 @@ export function InteractiveInkHero() {
               Get in touch
             </ArrowLink>
             <a
-              href="/melos-alidema-cv.pdf"
-              download="Melos_Alidema_CV.pdf"
+              href="/MelosAlidema_CV_C1.pdf"
+              download="MelosAlidema_CV_C1.pdf"
               className="group/dl inline-flex min-h-11 items-center gap-2 font-mono text-meta uppercase tracking-[0.14em] text-ink-2 transition-colors hover:text-ink pointer-fine:min-h-0"
             >
               Download CV
